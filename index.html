@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>هدية الكريسماس لحبيبتي</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700&display=swap">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+img{max-width:100%}
+
+/* مشهد ليلي واحد: ظرف ثم عمود واحد */
+:root{--night:#14102b;--deep:#2a1538;--rose:#d92f55;--blush:#ffb3c4;--gold:#f4cd74;--snow:#fff6f4;--pine:#1f6b4f;color-scheme:dark}
+html{background:var(--night)}
+body{margin:0;background:radial-gradient(120% 60% at 50% 0,var(--deep),var(--night) 70%) var(--night);color:var(--snow);font:500 17px/1.9 Tajawal,system-ui,sans-serif;text-align:center;direction:rtl;min-height:100%;-webkit-tap-highlight-color:transparent}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+main{max-width:480px;margin:auto;padding-block:calc(24px + env(safe-area-inset-top,0px)) calc(48px + env(safe-area-inset-bottom,0px));padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+h1,h2{font-family:'Aref Ruqaa',serif;color:var(--gold);line-height:1.5;margin:0 0 8px;text-wrap:balance}
+h1{font-size:2.5rem}h2{font-size:1.8rem}
+button{font:700 1rem Tajawal,system-ui,sans-serif;color:var(--snow);cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#intro{min-height:80vh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:20px}
+#env{background:none;border:0;padding:0;width:min(280px,80vw);animation:float 3s ease-in-out infinite}
+#env svg{display:block;width:100%;overflow:visible}
+#flap{transform-origin:140px 20px;transition:transform .7s}
+.open #flap{transform:scaleY(-1)}
+@keyframes float{50%{transform:translateY(-12px) rotate(-2deg)}}
+section{margin-bottom:56px}
+#story{animation:rise 1.2s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}}
+#tree{width:min(300px,82vw);display:block;margin:0 auto}
+.bulb{animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
+.star{transform-box:fill-box;transform-origin:center;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.25)}}
+.letter{background:var(--snow);color:#3b1430;border-radius:6px;padding:28px 22px;box-shadow:0 0 0 6px var(--snow),0 0 0 8px var(--rose),0 20px 40px #0008;min-height:200px;white-space:pre-line;text-align:start}
+.sign{display:block;margin-top:14px;font:700 1.3rem 'Aref Ruqaa',serif;color:var(--rose);text-align:end}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:none;border:0;padding:0;height:150px;perspective:700px}
+.card>span{display:block;position:relative;height:100%;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform .8s}
+.card[aria-pressed=true]>span{transform:rotateY(180deg)}
+.card i{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:10px;border-radius:14px;font-style:normal;-webkit-backface-visibility:hidden;backface-visibility:hidden;line-height:1.6}
+.card i:first-child{background:linear-gradient(150deg,var(--rose),#8c1638);border:1px solid var(--gold);font-size:2.6rem}
+.card i:last-child{background:var(--snow);color:#5a1233;transform:rotateY(180deg)}
+.big{background:var(--rose);border:0;border-radius:99px;padding:14px 34px;box-shadow:0 0 24px #d92f5599}
+#final{font:700 1.7rem/1.8 'Aref Ruqaa',serif;color:var(--blush);min-height:3em;margin-top:16px}
+#music{position:fixed;z-index:8;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:calc(14px + env(safe-area-inset-left,0px));width:52px;height:52px;border-radius:50%;border:1px solid var(--gold);background:var(--deep);font-size:1.4rem}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<main>
+  <div id="intro">
+    <h1>عندك جواب يا حبيبتي 💌</h1>
+    <button id="env" aria-label="افتحي الظرف">
+      <svg viewBox="0 0 280 190">
+        <rect x="10" y="20" width="260" height="160" rx="10" fill="#fff6f4"/>
+        <path d="M10 175 140 90 270 175" fill="none" stroke="#e8c9cf" stroke-width="3"/>
+        <path id="flap" d="M10 24 140 120 270 24Z" fill="#ffdbe2" stroke="#e8a9b8" stroke-width="2"/>
+        <circle cx="140" cy="112" r="24" fill="#d92f55" stroke="#f4cd74" stroke-width="3"/>
+        <path d="M140 124c-22-13-10-30 0-18 10-12 22 5 0 18Z" fill="#fff6f4"/>
+      </svg>
+    </button>
+    <p>دوسي على الظرف</p>
+  </div>
+
+  <div id="story" hidden>
+    <section>
+      <h1>ميري كريسماس يا روحي</h1>
+      <svg id="tree" viewBox="0 0 300 340" role="img" aria-label="شجرة كريسماس منورة ومزينة بالورد">
+        <rect x="132" y="280" width="36" height="40" fill="#6b3f2a"/>
+        <path d="M150 40 215 130H185L245 210H205L275 290H25L95 210H55L115 130H85Z" fill="#1f6b4f" stroke="#2f8a68" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M113 118Q160 145 190 118M82 198Q160 235 218 190M55 275Q160 310 250 272" fill="none" stroke="#f4cd74" stroke-width="3"/>
+        <g id="deco"></g>
+        <path class="star" d="M150 8l9 21 23 2-17 15 5 23-20-12-20 12 5-23-17-15 23-2Z" fill="#f4cd74"/>
+      </svg>
+    </section>
+    <section><div class="letter"><span id="text" aria-live="polite"></span><span class="sign" id="sign"></span></div></section>
+    <section>
+      <h2>حاجات بحبها فيكي</h2>
+      <p>دوسي على كل وردة</p>
+      <div class="cards" id="cards"></div>
+    </section>
+    <section>
+      <button class="big" id="love">دوسي هنا ❤️</button>
+      <div id="final" aria-live="polite"></div>
+    </section>
+  </div>
+</main>
+<button id="music" hidden aria-label="تشغيل أو إيقاف الأغنية">🎵</button>
+<audio id="song" src="song.mp3" loop preload="auto" playsinline></audio>
+
+<script>
+/* ===== عدّل الكلام من هنا ===== */
+const MESSAGE = "حبيبتي،\nالدنيا برد والشوارع منورة، وأنا مش شايف أحلى من ضحكتك.\nإنتي الدفا بتاعي، وإنتي أجمل هدية جاتلي.\nكل سنة وإنتي معايا، وكل سنة وأنا بحبك أكتر.";
+const SIGN = "حبيبك ❤️";
+const REASONS = ["ضحكتك اللي بتغير يومي كله","قلبك الطيب اللي مفيش زيه","إني برتاح وأنا بكلمك","إنك إنتي، زي ما إنتي"];
+const FINAL = "بحبك… النهارده وبكرة وكل كريسماس جاي 🌹";
+
+const $ = id => document.getElementById(id);
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* زينة الشجرة */
+const deco = [[125,100],[168,122],[140,150],[100,190],[185,180],[150,215],[75,265],[125,250],[190,255],[230,278]];
+$('deco').innerHTML = deco.map(([x,y],i) => i%3===1
+  ? `<g transform="translate(${x} ${y})"><circle r="11" fill="#d92f55"/><path d="M-5 0a5 5 0 0 1 10 0a3 3 0 0 1-6 0M-8 3Q0 11 8 2" fill="none" stroke="#ffb3c4" stroke-width="2"/></g>`
+  : `<circle class="bulb" style="animation-delay:${i*.23}s" cx="${x}" cy="${y}" r="7" fill="${i%2?'#ffb3c4':'#f4cd74'}"/>`).join('');
+
+REASONS.forEach(r => {
+  const b = document.createElement('button');
+  b.className = 'card'; b.setAttribute('aria-pressed','false');
+  b.innerHTML = '<span><i>🌹</i><i></i></span>';
+  b.querySelector('i:last-child').textContent = r;
+  b.onclick = () => { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); burst(b, 8); };
+  $('cards').append(b);
+});
+
+/* الأغنية: song.mp3 لو موجود، ولو مش موجود تشتغل Jingle Bells بصوت صندوق موسيقى */
+const song = $('song'), music = $('music');
+let opened = false, ctx = null, box = false, on = false;
+const icon = () => { music.textContent = on ? '⏸' : '🎵'; music.hidden = false; };
+const NOTES = [[659,1],[659,1],[659,2],[659,1],[659,1],[659,2],[659,1],[784,1],[523,1.5],[587,.5],[659,4],
+  [698,1],[698,1],[698,1.5],[698,.5],[698,1],[659,1],[659,1],[659,.5],[659,.5],[659,1],[587,1],[587,1],[659,1],[587,2],[784,2]];
+function loop(start){
+  let t = start;
+  for (const [f,d] of NOTES){
+    for (const [m,v] of [[1,.18],[2,.05]]){
+      const o = ctx.createOscillator(), a = ctx.createGain();
+      o.frequency.value = f*m;
+      a.gain.setValueAtTime(v,t); a.gain.exponentialRampToValueAtTime(.001,t+d*.27+.35);
+      o.connect(a).connect(ctx.destination); o.start(t); o.stop(t+d*.27+.4);
+    }
+    t += d*.27;
+  }
+  setTimeout(() => loop(t+.8), (t-ctx.currentTime-.2)*1000);
+}
+function play(){
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!ctx && AC) ctx = new AC(); // لازم جوه الضغطة عشان الآيفون
+  if (ctx) ctx.resume();
+  on = true; icon();
+  if (box) return;
+  song.play().catch(err => {
+    if (err.name === 'AbortError' || !ctx) { on = false; icon(); return; }
+    box = true; loop(ctx.currentTime+.1);
+  });
+}
+music.onclick = () => {
+  if (!on) return play();
+  on = false; icon();
+  if (box) ctx.suspend(); else song.pause();
+};
+
+$('env').onclick = () => {
+  if (opened) return;
+  opened = true;
+  play();
+  $('env').classList.add('open');
+  burst($('env'), 40);
+  setTimeout(() => {
+    $('intro').hidden = true; $('story').hidden = false; scrollTo(0,0);
+    type();
+  }, calm ? 0 : 1100);
+};
+
+function type(){
+  const chunks = MESSAGE.split(/(\s+)/); let i = 0;
+  if (calm) { $('text').textContent = MESSAGE; $('sign').textContent = SIGN; return; }
+  (function next(){
+    $('text').textContent += chunks[i++] || '';
+    if (i < chunks.length) setTimeout(next, 110); else $('sign').textContent = SIGN;
+  })();
+}
+
+$('love').onclick = e => { $('final').textContent = FINAL; burst(e.currentTarget, 80); };
+
+/* تلج وورق ورد وقلوب */
+const c = $('sky'), g = c.getContext('2d');
+let W, H, flakes = [], bits = [];
+function size(){
+  const d = Math.min(devicePixelRatio || 1, 2);
+  W = c.clientWidth; H = c.clientHeight; c.width = W*d; c.height = H*d; g.setTransform(d,0,0,d,0,0);
+}
+size(); addEventListener('resize', size);
+const rnd = (a,b) => a + Math.random()*(b-a);
+for (let i=0;i<90;i++) flakes.push({x:rnd(0,W), y:rnd(0,H), r:rnd(1,3.2), v:rnd(.3,1.2), p:rnd(0,6), petal:i%7===0, a:rnd(0,6)});
+function burst(el, n){
+  if (calm) return;
+  const r = el.getBoundingClientRect(), x = r.left+r.width/2, y = r.top+r.height/2;
+  for (let i=0;i<n;i++) bits.push({x, y, vx:rnd(-4,4), vy:rnd(-8,1), s:rnd(6,13), a:rnd(0,6), life:1, heart:i%2===0});
+}
+function petal(x,y,s,a){
+  g.save(); g.translate(x,y); g.rotate(a); g.scale(1, .6 + .4*Math.sin(a*2));
+  g.fillStyle = '#e0486b'; g.beginPath();
+  g.moveTo(0,s); g.bezierCurveTo(-s*1.3,0,-s*.6,-s,0,-s*.4); g.bezierCurveTo(s*.6,-s,s*1.3,0,0,s); g.fill(); g.restore();
+}
+let last = 0;
+function frame(t){
+  const k = Math.min((t-last)/16.7 || 1, 3); last = t;
+  g.clearRect(0,0,W,H);
+  for (const f of flakes){
+    if (!calm){ f.y += f.v*k; f.p += .015*k; f.a += .02*k; f.x += Math.sin(f.p)*.4*k; }
+    if (f.y > H+12){ f.y = -12; f.x = rnd(0,W); }
+    if (f.petal) petal(f.x,f.y,f.r*3,f.a);
+    else { g.fillStyle = 'rgba(255,246,244,.75)'; g.beginPath(); g.arc(f.x,f.y,f.r,0,7); g.fill(); }
+  }
+  bits = bits.filter(b => b.life > 0);
+  for (const b of bits){
+    b.x += b.vx*k; b.y += b.vy*k; b.vy += .16*k; b.a += .05*k; b.life -= .009*k;
+    g.globalAlpha = Math.max(b.life,0);
+    petal(b.x,b.y,b.s, b.heart ? 0 : b.a);
+  }
+  g.globalAlpha = 1;
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
